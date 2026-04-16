@@ -3,9 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy import stats
 import seaborn as sns
-df_1 = pd.read_csv("C:\\FPT Polytechnic\\Tiền xử lý dữ liệu\\Labs\\Lab2\\ITA105_Lab_2_Housing.csv")
-df_2 = pd.read_csv("C:\\FPT Polytechnic\\Tiền xử lý dữ liệu\\Labs\\Lab2\\ITA105_Lab_2_Iot.csv")
-df_3 = pd.read_csv("C:\\FPT Polytechnic\\Tiền xử lý dữ liệu\\Labs\\Lab2\\ITA105_Lab_2_Ecommerce.csv")
+
 def plot_boxplot(data, biens, title):
     for b in biens:
         plt.figure(figsize=(8,5))
@@ -14,6 +12,7 @@ def plot_boxplot(data, biens, title):
         plt.show()
 #Bài 1
 def bai_1():
+    df_1 = pd.read_csv("C:\\FPT Polytechnic\\Tiền xử lý dữ liệu\\Labs\\Lab2\\ITA105_Lab_2_Housing.csv")
     print('Kích thước của Housing:', df_1.shape)
     print('Các cột trong Housing:', df_1.columns)
     print(df_1.info())
@@ -72,7 +71,7 @@ def bai_1():
 
 #Bài 2
 def bai_2():
-    print(df_2.columns)
+    df_2 = pd.read_csv("C:\\FPT Polytechnic\\Tiền xử lý dữ liệu\\Labs\\Lab2\\ITA105_Lab_2_Iot.csv")
     # Chuyển timestamp sang datetime
     df_2['timestamp'] = pd.to_datetime(df_2['timestamp'])
     # Set index
@@ -150,8 +149,13 @@ def bai_2():
     print("Outlier Z-score:", outliers_z.sum())
     
     df_interp = df_2.copy()
-    df_interp.loc[outliers_z, ['temperature','pressure','humidity']] = np.nan
-    df_interp = df_interp.interpolate(method='time')
+    # đảm bảo cột là numeric
+    cols = ['temperature','pressure','humidity']
+    df_interp[cols] = df_interp[cols].apply(pd.to_numeric, errors='coerce')
+    # thay outlier thành NaN
+    df_interp.loc[outliers_z, cols] = np.nan
+    # interpolate theo thời gian
+    df_interp[cols] = df_interp[cols].interpolate(method='time')
     print(df_interp.isnull().sum())
     plt.figure(figsize=(12,6))
     for sensor in df_interp['sensor_id'].unique():
@@ -163,6 +167,7 @@ def bai_2():
 
 #Bài 3
 def bai_3():
+    df_3 = pd.read_csv("C:\\FPT Polytechnic\\Tiền xử lý dữ liệu\\Labs\\Lab2\\ITA105_Lab_2_Ecommerce.csv")
     print(df_3.columns)
     print(df_3.info())
     print(df_3.describe())
@@ -210,6 +215,9 @@ def bai_3():
 
 #Bài 4
 def bai_4():
+    df_1 = pd.read_csv("C:\\FPT Polytechnic\\Tiền xử lý dữ liệu\\Labs\\Lab2\\ITA105_Lab_2_Housing.csv")
+    df_2 = pd.read_csv("C:\\FPT Polytechnic\\Tiền xử lý dữ liệu\\Labs\\Lab2\\ITA105_Lab_2_Iot.csv")
+    df_3 = pd.read_csv("C:\\FPT Polytechnic\\Tiền xử lý dữ liệu\\Labs\\Lab2\\ITA105_Lab_2_Ecommerce.csv")
     housing_vars = df_1[['dien_tich','gia']]
     z_housing = np.abs((housing_vars - housing_vars.mean()) / housing_vars.std())
     housing_outliers = (z_housing > 3).any(axis=1)
@@ -256,4 +264,3 @@ def bai_4():
 
 
 
-bai_1()
