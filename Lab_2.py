@@ -6,7 +6,7 @@ import seaborn as sns
 df_1 = pd.read_csv("C:\\FPT Polytechnic\\Tiền xử lý dữ liệu\\Labs\\Lab2\\ITA105_Lab_2_Housing.csv")
 df_2 = pd.read_csv("C:\\FPT Polytechnic\\Tiền xử lý dữ liệu\\Labs\\Lab2\\ITA105_Lab_2_Iot.csv")
 df_3 = pd.read_csv("C:\\FPT Polytechnic\\Tiền xử lý dữ liệu\\Labs\\Lab2\\ITA105_Lab_2_Ecommerce.csv")
-def plot_boxplot(data, title):
+def plot_boxplot(data, biens, title):
     for b in biens:
         plt.figure(figsize=(8,5))
         sns.boxplot(x=data[b])
@@ -21,7 +21,7 @@ def bai_1():
     #Boxplot cho các biến
     biens = ['gia', 'dien_tich', 'so_phong'] 
 
-    plot_boxplot(df_1, 'Boxplot ban đầu')
+    plot_boxplot(df_1, biens, 'Boxplot ban đầu')
     #Scatter plot
     plt.figure(figsize=(8,6)) 
     sns.scatterplot(x='dien_tich', y='gia', data=df_1) 
@@ -66,9 +66,9 @@ def bai_1():
         df_remove_z = df_remove_z[z <= 3]
     print("Sau khi loại bỏ (Z-score):", df_remove_z.shape)
     #Boxplot cho từng cách loại bỏ
-    plot_boxplot(df_keep, 'Giữ nguyên')
-    plot_boxplot(df_remove_iqr, 'Loại bỏ ngoại lệ (IQR)')
-    plot_boxplot(df_remove_z, 'Loại bỏ ngoại lệ (Z-score)')
+    plot_boxplot(df_keep, biens, 'Giữ nguyên')
+    plot_boxplot(df_remove_iqr, biens, 'Loại bỏ ngoại lệ (IQR)')
+    plot_boxplot(df_remove_z, biens, 'Loại bỏ ngoại lệ (Z-score)')
 
 #Bài 2
 def bai_2():
@@ -167,7 +167,7 @@ def bai_3():
     print(df_3.info())
     print(df_3.describe())
     biens = ['price', 'quantity', 'rating']
-    plot_boxplot(df_3, 'Boxplot ban đầu')
+    plot_boxplot(df_3, biens, 'Boxplot ban đầu')
     #Tính ngoại lệ bằng IQR
     for b in biens:
         Q1 = df_3[b].quantile(0.25)
@@ -200,7 +200,7 @@ def bai_3():
         upper = Q3 + 1.5 * IQR
         df_clip_iqr[b] = df_clip_iqr[b].clip(lower, upper)
     print("Sau khi clipping (IQR):", df_clip_iqr.shape)
-    plot_boxplot(df_clip_iqr, 'Clipping (IQR)')
+    plot_boxplot(df_clip_iqr, biens, 'Clipping (IQR)')
     plt.figure(figsize=(8,6)) 
     sns.scatterplot(x='price', y='quantity', data=df_clip_iqr) 
     plt.title('Scatterplot: Price vs Quantity') 
@@ -253,3 +253,7 @@ def bai_4():
     # Phát hiện điểm bất thường riêng lẻ theo từng biến.
     # Có thể bỏ sót điểm có quan hệ bất thường giữa các biến.
     # Multivariate: Phát hiện điểm có mối quan hệ bất thường giữa nhiều biến.
+
+
+
+bai_1()
